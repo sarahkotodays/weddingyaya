@@ -95,6 +95,7 @@
             border: 1px solid rgba(107, 126, 117, 0.08);
             margin-bottom: 3rem;
             max-width: 100%;
+            box-sizing: border-box;
         }
 
         .highlight-box {
@@ -124,7 +125,7 @@
             background: #fcfcfc;
         }
         .transport-content.open {
-            max-height: 600px;
+            max-height: 800px;
             padding: 1.2rem;
             border-bottom: 1px solid #f0f0f0;
         }
@@ -135,7 +136,7 @@
             justify-content: center;
             background-color: var(--morandi-green);
             color: white !important;
-            padding: 1rem 2.5rem;
+            padding: 1rem 2rem;
             border-radius: 50px;
             font-weight: 700;
             letter-spacing: 0.2em;
@@ -143,7 +144,7 @@
             box-shadow: 0 8px 20px rgba(107, 126, 117, 0.25);
             transition: all 0.3s ease;
             text-transform: uppercase;
-            max-width: 90%;
+            max-width: 100%;
         }
         .map-btn:hover {
             transform: translateY(-2px);
@@ -175,13 +176,15 @@
         .countdown-num { font-size: 1.7rem; font-weight: 400; color: var(--morandi-green); line-height: 1; }
 
         @media (max-width: 768px) {
-            .hero-section h1 { font-size: 3.8rem !important; }
+            .hero-section h1 { font-size: 3.5rem !important; }
             .hero-ampersand { font-size: 2rem !important; }
             .details-card { padding: 2.5rem 1rem; border-radius: 25px; }
             .highlight-box { padding: 2rem 1rem; }
-            .countdown-card { width: 65px; height: 75px; }
+            .countdown-card { width: 60px; height: 70px; }
+            .countdown-num { font-size: 1.4rem; }
             .no-gift-badge { font-size: 0.7rem; padding: 0.25rem 0.8rem; }
-            .transport-item-header { padding: 1.2rem 0.8rem; }
+            .transport-item-header { padding: 1.2rem 0.6rem; }
+            .map-btn { padding: 0.8rem 1.5rem; font-size: 0.8rem; }
         }
     </style>
 </head>
@@ -270,7 +273,7 @@
                 </div>
 
                 <div class="space-y-4">
-                    <!-- 教堂捷運 (更新：粗體且分行) -->
+                    <!-- 教堂捷運 -->
                     <div class="border-b border-stone-100 overflow-hidden">
                         <div class="transport-item-header" onclick="toggleTransport('church-mrt')">
                             <div class="flex items-center">
@@ -302,7 +305,7 @@
                             <div class="pl-4 border-l-2 border-[#6b7e75] border-opacity-20 ml-5 py-2">
                                 <p class="text-sm text-[#8a7a70] leading-relaxed">
                                     請於<span class="font-bold text-[#4a3d36]">「台大站」</span>或<span class="font-bold text-[#4a3d36]">「新生南路路口」</span>下車。<br>
-                                    <span class="opacity-70 mt-2 block text-xs leading-relaxed break-all">路線：0南, 109, 207, 208, 236, 251, 280, 284, 311, 505, 52, 642, 643, 644, 660, 671, 672, 676, 74, 907, 綠11, 棕11</span>
+                                    <span class="opacity-70 mt-2 block text-xs leading-relaxed break-words">路線：0南, 109, 207, 208, 236, 251, 280, 284, 311, 505, 52, 642, 643, 644, 660, 671, 672, 676, 74, 907, 綠11, 棕11</span>
                                 </p>
                             </div>
                         </div>
@@ -327,10 +330,10 @@
                 </div>
             </div>
 
-            <!-- 卡片 2：婚禮午宴 -->
+            <!-- 卡片 2：午宴 -->
             <div class="details-card fade-in">
                 <div class="text-center mb-10">
-                    <h3 class="text-2xl font-bold tracking-[0.3em]">婚禮午宴</h3>
+                    <h3 class="text-2xl font-bold tracking-[0.3em]">午宴</h3>
                     <p class="artsy-en text-[#8a7a70] text-xs mt-2 uppercase tracking-widest">Wedding Banquet</p>
                 </div>
 
@@ -377,7 +380,7 @@
                         </div>
                     </div>
 
-                    <!-- 午宴公車 -->
+                    <!-- 午宴公車 (更新：移除烏來-台北) -->
                     <div class="border-b border-stone-100 overflow-hidden">
                         <div class="transport-item-header" onclick="toggleTransport('banquet-bus')">
                             <div class="flex items-center">
@@ -390,8 +393,8 @@
                             <div class="pl-4 border-l-2 border-[#6b7e75] border-opacity-20 ml-5 py-2">
                                 <p class="text-sm text-[#8a7a70] leading-relaxed">
                                     請於<span class="font-bold text-[#4a3d36]">「捷運大坪林站」</span>下車：<br>
-                                    <span class="opacity-70 mt-2 block text-xs leading-loose break-all">
-                                        ‧ 新店客運：642, 644, 643, 648, 650, 綠13, 綠10, 烏來-台北<br>
+                                    <span class="opacity-70 mt-2 block text-xs leading-loose break-words">
+                                        ‧ 新店客運：642, 644, 643, 648, 650, 綠13, 綠10<br>
                                         ‧ 指南客運：桃園-台北市政府<br>
                                         ‧ 福和客運：基隆-新店
                                     </span>
@@ -423,14 +426,20 @@
         </div>
     </section>
 
-    <!-- 服裝建議 -->
+    <!-- 服裝建議 (更新：修正手機斷行) -->
     <section id="dresscode" class="py-16 md:py-32 px-6 bg-white text-center">
         <div class="max-w-4xl mx-auto fade-in">
             <h2 class="text-2xl md:text-3xl font-bold tracking-[0.3em] section-title serif-en uppercase mb-12">Dress Code</h2>
-            <p class="text-base md:text-lg mb-4 text-[#4a5a54] font-bold px-4 leading-relaxed">白色，請保留給新娘這份專屬的特別。</p>
-            <div class="space-y-1 mb-12 px-4">
-                <p class="text-[#8a7a70] text-sm md:text-base font-medium">色系僅供參考，請不要有任何壓力。最重要的是穿上您最自在的顏色，能見到大家就是我們最開心的事。</p>
+            <p class="text-base md:text-lg mb-6 text-[#4a5a54] font-bold px-4 leading-relaxed">白色，請保留給新娘這份專屬的特別。</p>
+            
+            <div class="space-y-2 mb-12 px-4">
+                <p class="text-[#8a7a70] text-sm md:text-base font-medium leading-relaxed">
+                    色系僅供參考，請不要有任何壓力。<br class="md:hidden">
+                    最重要的是穿上您最自在的顏色，<br class="md:hidden">
+                    能見到大家就是我們最開心的事。
+                </p>
             </div>
+            
             <div class="grid grid-cols-3 md:grid-cols-6 gap-6 md:gap-8 max-w-2xl mx-auto px-4 mt-10">
                 <div class="text-center"><div class="w-12 h-12 md:w-16 md:h-16 rounded-full mx-auto border-4 border-[#f5efe6] shadow-sm mb-2" style="background-color: var(--code-pink);"></div><p class="text-[9px] opacity-60 font-bold artsy-en">Pink</p></div>
                 <div class="text-center"><div class="w-12 h-12 md:w-16 md:h-16 rounded-full mx-auto border-4 border-[#f5efe6] shadow-sm mb-2" style="background-color: var(--code-green);"></div><p class="text-[9px] opacity-60 font-bold artsy-en">Green</p></div>
